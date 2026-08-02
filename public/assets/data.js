@@ -1,12 +1,13 @@
 /* ============================================================
    Toned in 12 — content & default config
    Everything here is the "plan": profile, targets, meals,
-   workouts, morning movement. The app reads these as defaults
-   and stores your editable copy + daily logs in localStorage.
+   workouts, morning movement, motivation. The app reads these
+   as defaults and stores your editable copy + daily logs in
+   localStorage.
    ============================================================ */
 
 const PLAN = {
-  version: 1,
+  version: 2,
 
   /* --- Your baseline, from the InBody scan (02 Aug 2026) --- */
   profile: {
@@ -36,47 +37,48 @@ const PLAN = {
     trainingDays: 4
   },
 
-  /* --- The repeatable high-protein day ---
-     One "default day" you can run most days, plus swap options.
-     Macros are approximate per serving. */
+  /* --- The repeatable high-protein day, built from foods you like ---
+     Salmon / chicken / ground beef + roast veg + rice / couscous /
+     Israeli couscous. Eggs, egg whites, Greek yogurt, Chomps, broccoli.
+     Pick one from each row. The bold option repeats. */
   meals: {
-    note: "Pick one from each row. The bold option is the default you can repeat. Aim ~140g protein / ~1500 kcal.",
+    note: "Pick one from each row — the 'repeat' option is your easy default. All built from foods you like. Aim ~140g protein / ~1500 kcal.",
     slots: [
       {
         slot: "Breakfast",
-        target: "~330 kcal · 32g P",
+        target: "~300 kcal · 35g P",
         options: [
-          { name: "High-protein overnight oats", detail: "40g oats + 1 scoop whey + 150ml milk of choice + cinnamon. Make 3 jars at once.", kcal: 330, p: 32, c: 38, f: 6, default: true },
-          { name: "Greek yogurt bowl", detail: "200g 0% Greek yogurt + 80g berries + 15g granola.", kcal: 300, p: 28, c: 32, f: 5 },
-          { name: "Veggie egg scramble", detail: "2 whole eggs + 3 whites + spinach + 30g feta.", kcal: 320, p: 31, c: 4, f: 20 }
+          { name: "Eggs + Greek yogurt", detail: "2 hard-boiled eggs + 150g 0% Greek yogurt. Grab-and-go.", kcal: 270, p: 33, c: 8, f: 11, default: true },
+          { name: "Egg-white scramble", detail: "1 cup egg whites + 2 whole eggs + broccoli, quick scramble.", kcal: 290, p: 40, c: 4, f: 12 },
+          { name: "Yogurt bowl", detail: "200g 0% Greek yogurt + berries + drizzle of honey.", kcal: 220, p: 20, c: 26, f: 1 }
         ]
       },
       {
         slot: "Lunch (prep hero)",
-        target: "~450 kcal · 45g P",
+        target: "~450 kcal · 48g P",
         options: [
-          { name: "Chicken & rice bowl", detail: "150g grilled chicken + 100g cooked rice + big salad + light dressing. Batch-cook 5 at once.", kcal: 450, p: 46, c: 45, f: 10, default: true },
-          { name: "Turkey & sweet potato", detail: "150g 5% turkey mince + 150g sweet potato + broccoli.", kcal: 440, p: 44, c: 38, f: 12 },
-          { name: "Tuna & bean salad", detail: "1 tin tuna + 100g mixed beans + veg + 1 tsp olive oil.", kcal: 420, p: 42, c: 35, f: 12 }
+          { name: "Chicken + roast veg + rice", detail: "150g chicken breast + roast veg + 100g cooked rice. Batch 5 at once.", kcal: 440, p: 50, c: 42, f: 8, default: true },
+          { name: "Ground beef bowl", detail: "150g 90/10 ground beef + broccoli + 100g Israeli couscous.", kcal: 470, p: 42, c: 30, f: 18 },
+          { name: "Salmon + veg + couscous", detail: "130g salmon + roast veg + 100g couscous.", kcal: 460, p: 36, c: 28, f: 18 }
         ]
       },
       {
         slot: "Dinner",
-        target: "~450 kcal · 40g P",
+        target: "~460 kcal · 40g P",
         options: [
-          { name: "Salmon, greens & potato", detail: "130g salmon + 150g potato/sweet potato + broccoli or greens.", kcal: 450, p: 36, c: 30, f: 20, default: true },
-          { name: "Lean beef & veg chilli", detail: "150g 5% beef mince + kidney beans + peppers + 60g rice. Batch of 4.", kcal: 460, p: 42, c: 40, f: 14 },
-          { name: "Cod & stir-fry veg", detail: "180g cod + stir-fry veg + 100g noodles + soy/ginger.", kcal: 420, p: 40, c: 42, f: 6 }
+          { name: "Salmon + roast veg + Israeli couscous", detail: "130g salmon + roast veg + 100g Israeli couscous.", kcal: 470, p: 36, c: 30, f: 18, default: true },
+          { name: "Chicken + roast veg + couscous", detail: "150g chicken breast + roast veg + 100g couscous.", kcal: 430, p: 48, c: 30, f: 10 },
+          { name: "Ground beef + broccoli + rice", detail: "150g 90/10 ground beef, seasoned + broccoli + 100g rice.", kcal: 460, p: 40, c: 35, f: 16 }
         ]
       },
       {
         slot: "Snacks (pick 1–2)",
-        target: "~150–250 kcal · 25g+ P",
+        target: "~100–200 kcal · high P",
         options: [
-          { name: "Protein shake", detail: "1 scoop whey + water.", kcal: 120, p: 25, c: 3, f: 2, default: true },
-          { name: "Cottage cheese + cucumber", detail: "150g low-fat cottage cheese + cucumber/pepper sticks.", kcal: 130, p: 20, c: 6, f: 3 },
-          { name: "Skyr + apple", detail: "150g skyr + 1 apple.", kcal: 170, p: 17, c: 25, f: 1 },
-          { name: "Edamame", detail: "150g edamame, lightly salted.", kcal: 180, p: 17, c: 12, f: 8 }
+          { name: "Chomps beef stick", detail: "1 Chomps stick — easy protein anywhere.", kcal: 100, p: 9, c: 0, f: 6, default: true },
+          { name: "Hard-boiled eggs ×2", detail: "2 boiled eggs from the batch.", kcal: 140, p: 12, c: 1, f: 10 },
+          { name: "Greek yogurt", detail: "200g 0% Greek yogurt.", kcal: 120, p: 20, c: 7, f: 0 },
+          { name: "Egg-white boost", detail: "1 cup cooked egg whites — lean protein top-up.", kcal: 125, p: 26, c: 2, f: 0 }
         ]
       }
     ],
@@ -84,19 +86,19 @@ const PLAN = {
       title: "Meal-prep rhythm (2 sessions/week)",
       sessions: [
         { day: "Sunday (main cook, ~45 min)", tasks: [
+          "Roast 2 big trays of veg (broccoli, peppers, courgette, onion) — the week's base.",
           "Cook 5 chicken breasts (season + oven 200°C ~22 min).",
-          "Cook a big pot of rice (~500g dry).",
-          "Roast a tray of veg + chop salad for the week.",
-          "Make 3 overnight-oats jars.",
-          "Boil 6 eggs for grab-and-go protein."
+          "Brown 500g ground beef, seasoned — portion into tubs.",
+          "Cook a batch of rice + a batch of Israeli couscous.",
+          "Boil 8–10 eggs. Stock the fridge with Chomps + Greek yogurt."
         ]},
         { day: "Wednesday (top-up, ~20 min)", tasks: [
-          "Cook salmon/turkey for the back half of the week.",
-          "Refresh salad + veg.",
-          "Portion snacks (yogurt, cottage cheese, edamame)."
+          "Cook salmon fillets for the back half of the week.",
+          "Refresh a tray of roast veg + broccoli.",
+          "Re-portion snacks (yogurt, boiled eggs, Chomps)."
         ]}
       ],
-      staples: ["0% Greek yogurt", "Whey protein", "Eggs", "Chicken breast", "Turkey/lean beef mince", "Salmon/cod/tuna", "Rice + sweet potato", "Frozen & fresh veg", "Berries", "Oats"]
+      staples: ["Salmon", "Chicken breast", "Ground beef 90/10", "Eggs", "Egg whites", "0% Greek yogurt", "Chomps beef sticks", "Broccoli", "Roast veg mix", "Rice", "Couscous", "Israeli couscous"]
     }
   },
 
@@ -115,16 +117,58 @@ const PLAN = {
     ]
   },
 
-  /* --- Morning movement — while the coffee brews (~5 min) --- */
+  /* --- Morning movement — a gentle tai-chi / qigong flow ---
+     ~6 min, no equipment. Calm, flowing, done while the coffee brews.
+     Move slowly, breathe deep, keep knees soft. Tick each as you go. */
   morning: {
-    title: "Coffee-brew movement",
-    subtitle: "~5 minutes, no equipment. Do it every morning while the kettle/coffee goes.",
+    title: "Morning tai-chi flow",
+    subtitle: "~6 minutes, no equipment. Slow and flowing while the coffee brews — breathe deep, knees soft. Tick each as you flow through.",
     steps: [
-      { name: "Arm swings + shoulder rolls", detail: "20 gentle forward/back arm swings, then 10 shoulder rolls each way. Wake up the joints.", meta: "30 sec" },
-      { name: "Slow bodyweight squats", detail: "15 controlled squats. Push through heels, chest tall.", meta: "45 sec" },
-      { name: "Push-ups", detail: "10 reps — on toes or knees, or hands on the counter. Keep a straight line.", meta: "30 sec" },
-      { name: "Tai-chi flow", detail: "'Cloud hands' — slow weight shifts side to side, arms floating, 5 deep breaths. Calm + balance.", meta: "60 sec" },
-      { name: "Posture reset", detail: "10 wall angels, 30s doorway chest stretch, then stand tall with a gentle chin tuck.", meta: "60 sec" }
+      { name: "Centre & ground", detail: "Feet shoulder-width, knees soft. 5 slow breaths. Float the arms up on the inhale, sink them down on the exhale.", meta: "60 sec" },
+      { name: "Gather the qi", detail: "Sweep both arms out and up overhead, open the chest, then draw hands slowly down the centre line. Repeat ×6.", meta: "60 sec" },
+      { name: "Cloud hands", detail: "Shift weight side to side, hands circling softly across the body like passing clouds. ×8 each side.", meta: "60 sec" },
+      { name: "Waist twists / release", detail: "Loose arms swinging around the waist, letting the spine unwind. Gentle and rhythmic. ×10 each way.", meta: "45 sec" },
+      { name: "Push & open", detail: "Sink into a soft stance, press palms slowly forward, then draw them back — open and close, ×4 each side. A little squat lives here.", meta: "60 sec" },
+      { name: "Roll up tall", detail: "Fold forward loosely, then roll up one vertebra at a time into a tall, proud posture. ×3.", meta: "45 sec" },
+      { name: "Close — hands to belly", detail: "Rest both palms on your lower belly (dantian). 5 deep breaths. Set one intention for the day.", meta: "45 sec" }
+    ],
+    bonus: {
+      title: "Optional wake-up add-on",
+      subtitle: "Tick if you fancy a little extra — great before a training day.",
+      steps: [
+        { name: "10 bodyweight squats", detail: "Slow and controlled, chest tall." },
+        { name: "10 push-ups", detail: "Toes, knees, or hands on the counter." },
+        { name: "Posture reset", detail: "10 wall angels + 30s doorway chest stretch." }
+      ]
+    }
+  },
+
+  /* --- Motivation: daily encouragement + streak milestones --- */
+  motivation: {
+    quotes: [
+      "Discipline is choosing what you want most over what you want now.",
+      "You don't have to be extreme, just consistent.",
+      "Small daily wins become big results. Tick the boxes.",
+      "Motivation gets you started. Routine keeps you going.",
+      "Protect the muscle, lose the fat. Stay the course.",
+      "The streak is the goal today. Just don't break the chain.",
+      "Show up for the version of you at the wedding.",
+      "One good day is a decision. A routine is a promise.",
+      "Toned is built in the boring, repeatable days.",
+      "You've already started. Now just don't stop.",
+      "Slow is smooth, smooth is strong. Flow through it.",
+      "Every checkbox is proof you kept your word to yourself.",
+      "Hit your protein, move your body, log it. That's the whole game.",
+      "Future-you is watching. Give her a reason to smile."
+    ],
+    milestones: [
+      { days: 1,  badge: "🌱", label: "First day" },
+      { days: 3,  badge: "🔥", label: "3-day streak" },
+      { days: 7,  badge: "⭐", label: "One week" },
+      { days: 14, badge: "💪", label: "Two weeks" },
+      { days: 21, badge: "🚀", label: "Three weeks — habit locked" },
+      { days: 42, badge: "💍", label: "Wedding-ready" },
+      { days: 84, badge: "🏆", label: "12 weeks — done" }
     ]
   }
 };

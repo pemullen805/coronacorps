@@ -86,7 +86,7 @@ button{font-family:inherit}
 .check{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
 .check:last-child{border-bottom:none}
 .check .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;color:transparent;transition:.15s}
-.check.done .box{background:var(--accent);border-color:var(--accent);color:#04241c;font-weight:900}
+.check.done .box{background:var(--accent);border-color:var(--accent);color:#04241c;font-weight:900;animation:pop .25s ease}
 .check .txt{flex:1}
 .check .txt b{font-size:.95rem}
 .check .txt small{display:block}
@@ -94,6 +94,15 @@ button{font-family:inherit}
 .pill{font-size:.68rem;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 .pill.rest{color:var(--accent-2)}
 .pill.strength{color:var(--accent)}
+
+/* motivation */
+.quote{font-style:italic;color:var(--muted);margin:6px 2px 2px;font-size:.92rem;line-height:1.4}
+.perfect{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04241c;font-weight:700;
+  border-radius:var(--radius);padding:14px 16px;margin:12px 0;box-shadow:var(--shadow);animation:pop .3s ease}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{font-size:1.35rem;width:40px;height:40px;display:grid;place-items:center;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:12px}
+@keyframes pop{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
 
 /* streak banner */
 .streak{display:flex;align-items:center;gap:14px}

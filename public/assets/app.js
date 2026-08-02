@@ -75,6 +75,19 @@
     const ws = Object.keys(state.days).filter(k=>state.days[k].weight).sort();
     return ws.length ? +state.days[ws[ws.length-1]].weight : state.profile.startWeight;
   }
+  function perfectDay(dstr){
+    const d=state.days[dstr]; if(!d) return false;
+    const tot=totals(dstr), t=state.targets, sched=scheduleFor(dstr);
+    return d.morningDone && (d.workoutDone||(sched&&sched.type==="rest")) && tot.kcal>0 && tot.p>=t.protein*0.9;
+  }
+  function dayOfYear(dstr){ const d=parse(dstr); return Math.floor((d - parse(d.getFullYear()+"-01-01"))/86400000); }
+  function todayQuote(){ const q=PLAN.motivation.quotes; return q[dayOfYear(todayStr())%q.length]; }
+  function milestoneBadges(){
+    const s=streak(); const ms=PLAN.motivation.milestones;
+    const earned=ms.filter(m=>s>=m.days);
+    const next=ms.find(m=>s<m.days);
+    return {earned, next, s};
+  }
 
   /* ---------- small ui ---------- */
   function toast(msg){
@@ -109,10 +122,14 @@
     const wpct=(lost/goalDrop)*100;
     const sched=scheduleFor(today);
     const st=streak();
+    const {earned,next}=milestoneBadges();
+    const pd=perfectDay(today);
 
     // chain of last 14 days
     let chain="";
     for(let i=13;i>=0;i--){ const ds=addDays(today,-i); chain+=`<i class="${onTrack(ds)?"on":""} ${ds===today?"today":""}"></i>`; }
+    const badgeRow = earned.length ? `<div class="badges">${earned.map(m=>`<span class="badge" title="${m.label}">${m.badge}</span>`).join("")}</div>` : "";
+    const nextLine = next ? `<div class="barrow" style="margin-top:10px"><span>Next: ${next.badge} ${next.label}</span><span>${st}/${next.days}</span></div><div class="bar"><span style="width:${Math.min(100,(st/next.days)*100)}%"></span></div>` : `<p class="help" style="margin-top:8px">🏆 Every milestone unlocked. Legend.</p>`;
 
     const proteinPct=(tot.p/t.protein)*100, calPct=(tot.kcal/t.calories)*100;
     const workoutsThisWeek=countWorkoutsThisWeek();
@@ -122,11 +139,14 @@
     <div class="wrap">
       <div class="hero-line">Week ${wk} of 12 · ${phaseLabel(toWed)}</div>
       <h1>Let's stay on track 💪</h1>
+      <p class="quote">“${todayQuote()}”</p>
 
       <div class="tiles" style="margin-top:12px">
         <div class="tile warm"><div class="big">${toWed>=0?toWed:"—"}</div><div class="lbl">days to the wedding</div></div>
         <div class="tile accent"><div class="big">${toEnd>=0?toEnd:"0"}</div><div class="lbl">days to 12-wk finish</div></div>
       </div>
+
+      ${pd?`<div class="perfect">🎉 Perfect day — every box ticked. This is exactly how it's done.</div>`:""}
 
       <div class="card">
         <div class="streak">
@@ -134,6 +154,8 @@
           <div><div class="n">${st} day${st===1?"":"s"}</div><small>on-track streak — don't break the chain</small></div>
         </div>
         <div class="chain">${chain}</div>
+        ${badgeRow}
+        ${nextLine}
       </div>
 
       <div class="card">
@@ -315,21 +337,33 @@
   /* ---------- MOVE (morning) ---------- */
   function renderMove(){
     const today=todayStr(), d=day(today);
+    d.morningBonus = d.morningBonus||[];
+    const doneCount=PLAN.morning.steps.filter((_,i)=>d.morningSteps[i]).length;
+    const total=PLAN.morning.steps.length;
     const steps=PLAN.morning.steps.map((s,i)=>{
       const on=d.morningSteps[i];
       return `<div class="check ${on?"done":""}" data-act="toggleStep" data-i="${i}">
-        <div class="box">✓</div><div class="txt"><b>${s.name}</b><small>${s.detail}</small></div>
+        <div class="box">✓</div><div class="txt"><b>${i+1}. ${s.name}</b><small>${s.detail}</small></div>
         <span class="pill">${s.meta}</span></div>`;
+    }).join("");
+    const bonus=PLAN.morning.bonus.steps.map((s,i)=>{
+      const on=d.morningBonus[i];
+      return `<div class="check ${on?"done":""}" data-act="toggleBonus" data-i="${i}">
+        <div class="box">✓</div><div class="txt"><b>${s.name}</b><small>${s.detail}</small></div></div>`;
     }).join("");
     const allDone=PLAN.morning.steps.every((_,i)=>d.morningSteps[i]);
     return `<div class="wrap">
       <h1>${PLAN.morning.title} ☕</h1>
       <p class="muted">${PLAN.morning.subtitle}</p>
+      <div class="barrow"><span>Flow progress</span><span>${doneCount}/${total}</span></div>
+      <div class="bar"><span style="width:${(doneCount/total)*100}%"></span></div>
       <div class="card">${steps}</div>
       <button class="btn ${d.morningDone?"sec":""}" data-act="completeMorning">
-        ${d.morningDone?"✓ Morning movement done":"Mark morning movement complete"}</button>
+        ${d.morningDone?"✓ Morning movement done — nice ☀️":"Mark morning movement complete"}</button>
       ${!d.morningDone&&allDone?'<p class="help" style="margin-top:8px">All steps ticked — tap above to log it 👆</p>':""}
-      <div class="help card" style="margin-top:16px">Same 5 minutes, every day. This is the keystone habit — do it before you even sit down and the rest of the day tends to follow.</div>
+      <details style="margin-top:14px"><summary>➕ ${PLAN.morning.bonus.title}</summary>
+        <div class="body"><p class="help" style="margin-top:0">${PLAN.morning.bonus.subtitle}</p>${bonus}</div></details>
+      <div class="help card" style="margin-top:16px">Same few minutes, every day. This is the keystone habit — flow through it before you even sit down and the rest of the day tends to follow.</div>
     </div>`;
   }
 
@@ -415,6 +449,7 @@
         else if(act==="toggleWorkoutDate"){ const dd=day(node.dataset.d); dd.workoutDone=!dd.workoutDone; save(); render(); }
         else if(act==="toggleStep"){ const i=+node.dataset.i; d.morningSteps[i]=!d.morningSteps[i];
           if(PLAN.morning.steps.every((_,k)=>d.morningSteps[k])) d.morningDone=true; save(); render(); }
+        else if(act==="toggleBonus"){ const i=+node.dataset.i; d.morningBonus=d.morningBonus||[]; d.morningBonus[i]=!d.morningBonus[i]; save(); render(); }
         else if(act==="completeMorning"){ d.morningDone=!d.morningDone; if(d.morningDone) PLAN.morning.steps.forEach((_,i)=>d.morningSteps[i]=true); save(); toast(d.morningDone?"Nice — morning done ☀️":""); render(); }
         else if(act==="saveCheckin"){ saveCheckin(); }
         else if(act==="saveSettings"){ saveSettings(); }
