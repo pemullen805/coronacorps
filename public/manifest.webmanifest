@@ -1,0 +1,13 @@
+{
+  "name": "Toned in 12",
+  "short_name": "Toned in 12",
+  "description": "A lightweight 12-week body composition tracker — routine, macros, workouts and morning movement.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1417",
+  "theme_color": "#0f1417",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

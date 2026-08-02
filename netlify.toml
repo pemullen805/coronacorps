@@ -1,14 +1,9 @@
 [build]
-  command = "npm run build"
-  publish = "dist"
-  functions = "src/functions"
-  NODE_ENV = "10.15.3"
+  # Static app — no build step needed. Everything ships from /public.
+  publish = "public"
+  command = ""
 
-[dev]
-  command = "npm run start"
-
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

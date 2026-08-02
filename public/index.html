@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toned in 12</title>
+<meta name="theme-color" content="#0f1417">
+<meta name="description" content="A lightweight 12-week body composition tracker — routine, macros, workouts & morning movement.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Toned in 12">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="logo">
+      <div class="mark">T12</div>
+      <div><div style="font-weight:700;line-height:1">Toned in 12</div><div class="sub">discipline · macros · movement</div></div>
+    </div>
+    <button class="iconbtn" onclick="document.querySelector('nav.tabs [data-tab=progress]').click()" aria-label="Progress & settings">⚙</button>
+  </header>
+
+  <main id="view"><!-- rendered by app.js --></main>
+
+  <nav class="tabs">
+    <button data-tab="home"><span class="ic">🏠</span>Home</button>
+    <button data-tab="meals"><span class="ic">🥗</span>Meals</button>
+    <button data-tab="train"><span class="ic">🏋️</span>Train</button>
+    <button data-tab="move"><span class="ic">☕</span>Move</button>
+    <button data-tab="progress"><span class="ic">📈</span>Progress</button>
+  </nav>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,77 +1,36 @@
-# EleventyOne
+# Toned in 12
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/056b4a67-70e6-4af4-9be5-dee151b8e906/deploy-status)](https://app.netlify.com/sites/eleventyone/deploys)
+A lightweight 12-week body-composition tracker built for phone + desktop. Focus:
+getting back into a **routine** and holding **discipline** — lose fat, keep muscle,
+be toned for the wedding at the 6-week mark.
 
-Phil's first port of call when starting another project using Eleventy.
+Built from an InBody scan baseline (02 Aug 2026): 67.9 kg, 29.8% body fat,
+26.5 kg muscle to protect, target 61.9 kg.
 
-This project scaffold includes:
+## What's in it
 
-- [Eleventy](https://11ty.io) with a skeleton site
-- A date format filter for Nunjucks based on [Luxon](https://moment.github.io/luxon)
-- A tiny CSS pipeline with PostCSS
-- A tiny inline JS pipeline
-- JS search index generator
-- [Netlify Dev](https://www.netlify.com/products/dev) for testing [Netlify redirects](https://netlify.com/docs/redirects/)
-- Serverless (FaaS) development pipeline with [Netlify Dev](https://www.netlify.com/products/dev) and [Netlify Functions](https://www.netlify.com/products/functions)
+- **Home** — countdowns (wedding + 12-week finish), on-track streak / "don't break
+  the chain", today's rings (protein, calories, morning movement, workout), daily
+  checklist, quick food logging, and a weight trend.
+- **Meals** — daily macro targets (1500 kcal · 140g protein · 125g C · 50g F), a
+  repeatable high-protein day with swap options, and a Sun/Wed meal-prep plan.
+- **Train** — a 4-day/week schedule mapped to Shreddy, with quick launch and log-done.
+- **Move** — the 5-minute "coffee-brew" morning routine (arm swings, squats,
+  push-ups, tai-chi flow, posture reset).
+- **Progress** — weekly weigh-in check-ins, weight chart, history, editable settings
+  (targets + dates), and data export/import.
 
+## Tech
 
-![Eleventy screenshot](./eleventyone-template.jpg)
+Static site — plain HTML/CSS/vanilla JS, no build step. All data is stored **on-device**
+in `localStorage` (private, offline). Use **Progress → Export/Import** to move data
+between phone and desktop. Installable to a phone home screen (PWA).
 
+Everything ships from `/public`. Netlify publishes that folder directly.
 
-## Instructions
-
-To get your own instance of this 11ty starter project cloned and deploying to Netlify very quickly, just click the button below and follow the instructions.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/philhawksworth/eleventyone)
-
-
-## Wait, what happens when I click that button?
-
-Good question. Here's what it will do...
-
-1. Netlify will clone the git repository of this project into your Github account. It will be asking for permission to add the repo for you.
-2. We'll create a new site for you in Netlify, and configure it to use your shiny new repo. Right away you'll be able to deploy changes simply by pushing changes to your repo.
-3. That's it really.
-
-
-## Prerequisites
-
-- [Node and NPM](https://nodejs.org/)
-
-## Running locally
+## Run locally
 
 ```bash
-# install the dependencies
-npm install
-
-# External data sources can be stashed locally
-npm run seed
-
-# It will then be available locally for building with
-npm run start
+cd public && python3 -m http.server 8080
+# open http://localhost:8080
 ```
-
-## Add some Netlify helpers
-Netlify Dev adds the ability to use Netlify redirects, proxies, and serverless functions.
-
-```bash
-# install the Netlify CLI in order to get Netlify Dev
-npm install -g netlify-cli
-
-# run a local server with some added Netlify sugar in front of Eleventy
-netlify dev
-```
-
-A serverless functions pipeline is included via Netlify Dev. By running `netlify dev` you'll be able to execute any of your serverless functions directly like this:
-
-- /.netlify/functions/hello
-- /.netlify/functions/fetch-joke
-
-
-### Redirects and proxies
-
-Netlify's Redirects API can provide friendlier URLs as proxies to these URLs.
-
-- /api/hello
-- /api/fetch-joke
-
